@@ -1,0 +1,38 @@
+# ============================================================================
+# SKILLFORGE API - CONFIGURATION FILE
+# ============================================================================
+# Copy this to config.yaml and update with your values
+# This file shows all available configuration options
+# ============================================================================
+
+# Server settings
+server:
+  port: 3000
+  env: development  # development, staging, production
+
+# Database settings (PostgreSQL)
+database:
+  host: localhost
+  port: 5432
+  user: postgres
+  password: postgres
+  name: skillforge
+  sslmode: disable
+
+# JWT Authentication
+jwt:
+  secret: your-super-secret-jwt-key-change-this-in-production
+  access_expiry: 15m
+  refresh_expiry: 168h  # 7 days
+
+# Redis (for caching)
+redis:
+  url: localhost:6379
+  password: ""
+
+# CORS settings
+cors:
+  allowed_origins:
+    - http://localhost:5173
+    - http://localhost:3000
+
