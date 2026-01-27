@@ -54,6 +54,7 @@ func (h *ProjectHandler) List(c *gin.Context) {
 	filter := repository.ProjectFilter{
 		Category:    c.Query("category"),
 		SearchQuery: c.Query("search"),
+		Status:      c.Query("status"), // If not provided, defaults to "open" in repository
 	}
 
 	// Skills is an array
@@ -102,6 +103,38 @@ func (h *ProjectHandler) GetByID(c *gin.Context) {
 	}
 
 	response.OK(c, "Project retrieved", project)
+}
+
+// ============================================================================
+// LIST MY PROJECTS (PROVIDER)
+// ============================================================================
+
+// ListMyProjects retrieves all projects owned by the authenticated provider
+// @Summary List my projects
+// @Description Get all projects owned by the authenticated user (provider only)
+// @Tags projects
+// @Accept json
+// @Produce json
+// @Security BearerAuth
+// @Param status query string false "Filter by status"
+// @Param page query int false "Page number" default(1)
+// @Param page_size query int false "Page size" default(20)
+// @Success 200 {object} response.Response{data=[]models.Project}
+// @Router /api/v1/provider/projects [get]
+func (h *ProjectHandler) ListMyProjects(c *gin.Context) {
+	providerID := middleware.GetUserID(c)
+
+	page := getQueryInt(c, "page", 1)
+	pageSize := getQueryInt(c, "page_size", 20)
+
+	projects, total, err := h.projectService.ListByProvider(providerID, page, pageSize)
+	if err != nil {
+		response.InternalServerError(c, "Failed to list projects")
+		return
+	}
+
+	meta := response.NewMeta(page, pageSize, total)
+	response.SuccessWithMeta(c, http.StatusOK, "Your projects retrieved", projects, meta)
 }
 
 // ============================================================================

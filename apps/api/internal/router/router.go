@@ -197,6 +197,7 @@ func SetupRouter(db *gorm.DB, cfg *config.Config, logger *zap.Logger) *gin.Engin
 			providerRoutes.Use(middleware.RequireRole("provider", "admin"))
 			{
 				// Project management
+				providerRoutes.GET("/provider/projects", projectHandler.ListMyProjects) // Provider's own projects
 				providerRoutes.POST("/projects", projectHandler.Create)
 				providerRoutes.PUT("/projects/:id", projectHandler.Update)
 				providerRoutes.DELETE("/projects/:id", projectHandler.Delete)
