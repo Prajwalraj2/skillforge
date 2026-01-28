@@ -8,6 +8,7 @@
 
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
+import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { ROUTES } from '@/config/constants';
 
 export function HomePage() {
@@ -20,6 +21,7 @@ export function HomePage() {
         </Link>
         
         <div className="flex items-center gap-4">
+          <ThemeToggle />
           <Link to={ROUTES.LOGIN}>
             <Button variant="ghost" className="text-white hover:text-white hover:bg-white/10">
               Log in

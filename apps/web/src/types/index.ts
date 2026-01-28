@@ -148,6 +148,8 @@ export type ProjectCategory =
 
 export type UserTier = 'seedling' | 'growing' | 'established' | 'star';
 
+export type UserRole = 'seeker' | 'provider' | 'admin';
+
 export interface Project {
   id: string;
   provider_id: string;

@@ -24,6 +24,13 @@ export const ROLES = {
 
 export type UserRole = typeof ROLES[keyof typeof ROLES];
 
+// User Roles array for dropdowns
+export const USER_ROLES = [
+  { value: 'seeker', label: 'Seeker' },
+  { value: 'provider', label: 'Provider' },
+  { value: 'admin', label: 'Admin' },
+] as const;
+
 // Route Paths - centralized route definitions
 export const ROUTES = {
   // Public routes
@@ -97,13 +104,21 @@ export const PROJECT_STATUSES = {
   cancelled: { label: 'Cancelled', color: 'red' },
 } as const;
 
-// User Tiers
-export const USER_TIERS = {
+// User Tiers object
+export const USER_TIERS_MAP = {
   seedling: { label: 'Seedling', color: 'green', description: 'New user' },
   growing: { label: 'Growing', color: 'blue', description: 'Some experience' },
   established: { label: 'Established', color: 'purple', description: 'Trusted user' },
   star: { label: 'Star', color: 'yellow', description: 'Top performer' },
 } as const;
+
+// User Tiers array for dropdowns
+export const USER_TIERS = [
+  { value: 'seedling', label: 'Seedling' },
+  { value: 'growing', label: 'Growing' },
+  { value: 'established', label: 'Established' },
+  { value: 'star', label: 'Star' },
+] as const;
 
 // Application Statuses
 export const APPLICATION_STATUSES = {

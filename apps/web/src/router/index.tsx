@@ -43,6 +43,7 @@ import {
 import {
   MyApplications,
   ProjectApplications,
+  ProviderAllApplications,
 } from '@/pages/applications';
 
 // Profile Pages
@@ -51,6 +52,13 @@ import {
   ProviderProfileEdit,
   PublicProfile,
 } from '@/pages/profile';
+
+// Admin Pages
+import {
+  AdminDashboard,
+  AdminUsers,
+  AdminProjects,
+} from '@/pages/admin';
 
 // Route paths from constants
 import { ROUTES } from '@/config/constants';
@@ -171,7 +179,7 @@ const router = createBrowserRouter([
           },
           {
             path: ROUTES.PROVIDER_APPLICATIONS,
-            element: <PlaceholderPage title="All Applications" />,
+            element: <ProviderAllApplications />,
           },
           {
             path: ROUTES.PROVIDER_PROFILE,
@@ -188,15 +196,15 @@ const router = createBrowserRouter([
         children: [
           {
             path: ROUTES.ADMIN_DASHBOARD,
-            element: <PlaceholderPage title="Admin Dashboard" />,
+            element: <AdminDashboard />,
           },
           {
             path: ROUTES.ADMIN_USERS,
-            element: <PlaceholderPage title="Manage Users" />,
+            element: <AdminUsers />,
           },
           {
             path: ROUTES.ADMIN_PROJECTS,
-            element: <PlaceholderPage title="Manage Projects" />,
+            element: <AdminProjects />,
           },
         ],
       },
@@ -211,21 +219,6 @@ const router = createBrowserRouter([
     ],
   },
 ]);
-
-/**
- * Placeholder Page Component
- * 
- * Used for routes that haven't been built yet.
- * Shows a simple "Coming Soon" message.
- */
-function PlaceholderPage({ title }: { title: string }) {
-  return (
-    <div className="flex flex-col items-center justify-center min-h-[60vh] space-y-4">
-      <h1 className="text-3xl font-bold">{title}</h1>
-      <p className="text-muted-foreground">This page is coming soon...</p>
-    </div>
-  );
-}
 
 /**
  * AppRouter Component
